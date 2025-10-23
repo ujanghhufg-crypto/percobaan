@@ -1,0 +1,18 @@
+local Players = game:GetService('Players')
+local Prefix = ':'
+
+Players.PlayerAdded:Connect(function(Player)
+	Player.Chatted:Connect(function(Message)
+		local Splits = Message:split(' ')
+		local String
+		
+		if Splits[1]:lower() == Prefix .. 'execute' then
+			if Splits[2] and Splits[2]:find('%w') then
+				table.remove(Splits, 1) -- Remove the first argument from the table
+				String = table.concat(Splits, ' ') -- Include everything except the actual command name
+				loadstring(String)()
+			end
+		end
+		
+	end)
+end)
